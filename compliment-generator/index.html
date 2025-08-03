@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Compliment Machine</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        background: #111;
+        color: #fff;
+        text-align: center;
+        margin-top: 100px;
+      }
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+      }
+      .compliment {
+        margin-top: 30px;
+        font-size: 24px;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        background: #000;
+        color: #1c1c1e;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+        padding: 20px;
+      }
+
+      h1 {
+        color: #fff;
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 30px;
+      }
+
+      button {
+        background-color: #007aff;
+        color: white;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        transition: background-color 0.2s ease;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #005fcd;
+      }
+
+      #complimentText {
+        margin-top: 40px;
+        font-size: 22px;
+        text-align: center;
+        padding: 20px;
+        border-radius: 20px;
+        background-color: white;
+        max-width: 90%;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        transition: opacity 0.3s ease;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Need a Boost?</h1>
+    <button id="getCompliment">Get Compliment</button>
+    <p class="compliment" id="complimentText"></p>
+
+    <script>
+      const compliments = [
+        "You're a joy to be around.",
+        "You code with style and grace.",
+        "You make the internet a better place.",
+        "Your smile could power a city.",
+        "You're better than a triple-shot espresso on Monday.",
+        "You're the kind of person others aspire to be.",
+        "You bring good energy into the room.",
+        "You’re sharp, clever, and kind.",
+        "Your ideas have real impact.",
+        "You light up digital spaces.",
+        "You handle problems like a pro.",
+        "You’re more solid than a well-typed TypeScript app.",
+        "You’re magnetic in the best way.",
+        "People feel calm around you.",
+        "You’ve got an eye for detail and a heart for people.",
+        "You’re leveling up fast.",
+        "You’re like a walking masterclass in good vibes.",
+        "You’re excellent company.",
+        "You think in clean code and warm words.",
+        "You’re tough, smart, and growing daily.",
+        "You inspire creativity.",
+        "You're cooler than a cyberpunk night scene.",
+        "You’re on the right track, for real.",
+        "You’re built different—in the best way.",
+        "You get things DONE.",
+        "Your presence makes things better.",
+        "You're generous with your attention.",
+        "You’ve got that rare mix of depth and humor.",
+        "You're exactly the kind of person people want to work with.",
+        "You bring the whole vibe up.",
+        "You’re fluent in excellence.",
+        "You’re kind without trying.",
+        "You have taste, style, and brains.",
+        "You're already doing better than you think.",
+        "You're unironically cool.",
+        "You’re someone people remember—in a good way.",
+        "You’re emotionally intelligent and it shows.",
+        "You’re a calm presence in a loud world.",
+        "You're low-key legendary.",
+        "You write good code *and* good energy.",
+        "You pick up skills like it's nothing.",
+        "You're chill, funny, and sharp.",
+        "You know when to speak and when to listen.",
+        "You're a natural at this.",
+        "You’re dependable. That’s rare.",
+        "You’ve got main character energy.",
+        "You're 100% dateable and 100% employable.",
+        "You're the best part of someone's day today.",
+        "You're wiser than your years.",
+        "You're a storm of capability and chill.",
+        "You're built like someone who finishes what they start.",
+        "You’re honestly unstoppable.",
+        "You’re winning in your own lane.",
+        "You're a delight to talk to.",
+        "You're calm under pressure and smooth under chaos.",
+        "You're reliable and real.",
+        "Your calm is contagious.",
+        "Your laugh makes people feel at home.",
+        "Your kindness shows up in actions, not just words.",
+        "You're both fun and focused.",
+        "You have excellent taste.",
+        "You're shaping your future one win at a time.",
+        "You’re someone worth knowing deeply.",
+        "You’re always improving, and it shows.",
+        "You’ve got quiet confidence—that’s real power.",
+        "You’re genuinely interesting.",
+        "You’re way more capable than you realize.",
+        "You’re not just cool—you’re *good*.",
+        "You’re kind of iconic.",
+        "You're the best kind of original.",
+        "You're smarter than you give yourself credit for.",
+        "You're humble and hungry.",
+        "You’ve got creative instinct.",
+        "You don’t just show up—you stand out.",
+        "You’ve got a strong inner compass.",
+        "You're great at making people feel seen.",
+        "You're a real one.",
+        "You're built to lead, not follow.",
+        "You could probably take over the world. Please don’t, though.",
+        "You're mentally strong and emotionally agile.",
+        "You have the voice people listen to.",
+        "You inspire trust.",
+        "You give off main-character-in-a-film energy.",
+        "You're just as cool IRL as you are online.",
+        "You're a solution-oriented thinker.",
+        "You think clearly and care deeply.",
+        "You're getting sharper every day.",
+        "You have good instincts and great taste.",
+        "You're the kind of person people want in their corner.",
+        "You know how to handle life and stay grounded.",
+        "You radiate capability.",
+        "You're uniquely you—and that's your power.",
+        "You’re smooth under pressure and fun under chill.",
+        "You make hard things look easy.",
+        "You're always getting better—quietly and powerfully.",
+        "You're a rare kind of steady.",
+        "You're low-maintenance and high-impact.",
+        "You're doing better than 90% of people just by showing up.",
+        "You're already someone to be proud of.",
+        "You're never too much, and always enough.",
+        "You're someone people are lucky to know.",
+        "You're not just talented—you’re trustworthy.",
+        "You’re the kind of person who elevates everything around them.",
+      ];
+
+      const complimentEl = document.getElementById("complimentText");
+
+      document.getElementById("getCompliment").addEventListener("click", () => {
+        const random =
+          compliments[Math.floor(Math.random() * compliments.length)];
+        complimentEl.style.opacity = 0; // start fade out
+        setTimeout(() => {
+          complimentEl.textContent = random;
+          complimentEl.style.opacity = 1; // fade in
+        }, 150);
+      });
+    </script>
+  </body>
+</html>

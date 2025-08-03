@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lifterator</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f9f9f9;
+      padding: 1rem;
+      margin: 0;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    h2 {
+      margin-top: 2rem;
+      font-size: 1.25rem;
+      text-align: center;
+    }
+
+    .lift-entry {
+      background: #fff;
+      padding: 1rem;
+      margin: 0.75rem 0;
+      border-left: 4px solid #007bff;
+      border-radius: 6px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    .timestamp {
+      font-size: 0.8rem;
+      color: #666;
+      margin-top: 0.5rem;
+    }
+
+    .delete-btn {
+      float: right;
+      color: #ff3b3b;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    @media (min-width: 600px) {
+      body {
+        max-width: 500px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>🏋️ Lifterator</h1>
+
+  <form id="liftForm">
+    <input id="name" type="text" placeholder="Exercise Name" required />
+    <input id="sets" type="number" placeholder="Sets" required />
+    <input id="reps" type="number" placeholder="Reps" required />
+    <input id="weight" type="number" placeholder="Weight (lbs)" required />
+    <select id="focus">
+      <option value="">-- Focus (optional) --</option>
+      <option>Upper</option>
+      <option>Lower</option>
+    </select>
+    <button type="submit">Log Lift</button>
+    <button type="button" onclick="clearLog()" style="background-color: #999;">🧼 Clear Log</button>
+  </form>
+
+  <h2>Today's Lifts</h2>
+  <div id="log"></div>
+
+  <script>
+    const form = document.getElementById('liftForm');
+    const logContainer = document.getElementById('log');
+
+    // Load saved lifts on page load
+    window.onload = () => {
+      renderLifts();
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const sets = document.getElementById('sets').value;
+      const reps = document.getElementById('reps').value;
+      const weight = document.getElementById('weight').value;
+      const focus = document.getElementById('focus').value;
+
+      if (!name || !sets || !reps || !weight) return;
+
+      const lift = {
+        id: Date.now(),
+        name,
+        sets,
+        reps,
+        weight,
+        focus,
+        timestamp: new Date().toLocaleString()
+      };
+
+      const lifts = JSON.parse(localStorage.getItem('lifts')) || [];
+      lifts.unshift(lift); // newest first
+      localStorage.setItem('lifts', JSON.stringify(lifts));
+
+      form.reset();
+      renderLifts();
+    });
+
+    function renderLifts() {
+      const lifts = JSON.parse(localStorage.getItem('lifts')) || [];
+      logContainer.innerHTML = "";
+
+      if (lifts.length === 0) {
+        logContainer.innerHTML = "<p>No lifts logged yet.</p>";
+        return;
+      }
+
+      lifts.forEach(lift => {
+        const div = document.createElement('div');
+        div.className = "lift-entry";
+
+        div.innerHTML = `
+          <strong>${lift.name}</strong> — ${lift.sets}x${lift.reps} @ ${lift.weight} lbs
+          ${lift.focus ? `<div><em>Focus: ${lift.focus}</em></div>` : ""}
+          <div class="timestamp">${lift.timestamp}</div>
+          <div class="delete-btn" onclick="deleteLift(${lift.id})">✖</div>
+        `;
+
+        logContainer.appendChild(div);
+      });
+    }
+
+    function deleteLift(id) {
+      let lifts = JSON.parse(localStorage.getItem('lifts')) || [];
+      lifts = lifts.filter(l => l.id !== id);
+      localStorage.setItem('lifts', JSON.stringify(lifts));
+      renderLifts();
+    }
+
+    function clearLog() {
+      if (confirm("Clear all lifts?")) {
+        localStorage.removeItem('lifts');
+        renderLifts();
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Alien Language Translator</title>
+<style>
+  body {
+    background-color: #0b0c10;
+    color: #33ffcc;
+    font-family: 'Orbitron', monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    height: 100vh;
+    margin: 0;
+  }
+  h1 {
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 10px #33ffcc;
+  }
+  textarea {
+    width: 90vw;
+    max-width: 600px;
+    height: 100px;
+    background: #161b22;
+    border: 1px solid #33ffcc;
+    color: #33ffcc;
+    font-size: 1.2rem;
+    padding: 1rem;
+    border-radius: 8px;
+    resize: none;
+    box-shadow: 0 0 10px #33ffcc inset;
+    font-family: 'Orbitron', monospace;
+  }
+  button {
+    margin-top: 1rem;
+    padding: 0.8rem 2rem;
+    font-size: 1.2rem;
+    background: #33ffcc;
+    border: none;
+    border-radius: 8px;
+    color: #0b0c10;
+    cursor: pointer;
+    font-weight: 700;
+    box-shadow: 0 0 10px #33ffcc;
+    transition: background 0.3s ease;
+  }
+  button:hover {
+    background: #28c7a9;
+  }
+  .output {
+    margin-top: 2rem;
+    font-size: 1.8rem;
+    min-height: 120px;
+    max-width: 90vw;
+    padding: 1rem;
+    border: 1px solid #33ffcc;
+    border-radius: 8px;
+    box-shadow: 0 0 15px #33ffcc inset;
+    white-space: pre-wrap;
+    font-family: 'Orbitron', monospace;
+    user-select: text;
+  }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <h1>Alien Language Translator</h1>
+  <textarea id="inputText" placeholder="Type English text here..."></textarea>
+  <button id="translateBtn">Translate</button>
+  <div class="output" id="outputText"></div>
+
+<script>
+  const alienMap = {
+    a: "ᚨ", b: "ᛒ", c: "☾", d: "⚯", e: "∑", f: "ƒ", g: "Ǥ", h: "ђ",
+    i: "ɨ", j: "ʝ", k: "Қ", l: "Ł", m: "ɱ", n: "ℕ", o: "θ", p: "þ",
+    q: "ʠ", r: "ɍ", s: "Ϟ", t: "ȶ", u: "υ", v: "√", w: "ω", x: "×",
+    y: "Ɏ", z: "ʐ"
+  };
+
+  function translateToAlien(text) {
+    return text.toLowerCase().split("").map(char => {
+      return alienMap[char] || char;
+    }).join("");
+  }
+
+  document.getElementById("translateBtn").addEventListener("click", () => {
+    const input = document.getElementById("inputText").value;
+    const translated = translateToAlien(input);
+    document.getElementById("outputText").textContent = translated;
+  });
+</script>
+</body>
+</html>
